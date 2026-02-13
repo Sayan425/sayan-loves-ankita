@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Adventure</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Indie+Flower&family=Poppins:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <audio id="bg-music" src="song.mp3" loop></audio>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Screen 1: Intro -->
+        <section id="screen-1" class="screen active" style="background-image: url('Screen 1.png');">
+            <div class="content-overlay">
+                <button class="quiz-next-btn" onclick="nextScreen(2)">NEXT</button>
+            </div>
+        </section>
+
+        <!-- Screen 2: Question Start -->
+        <section id="screen-2" class="screen" style="background-image: url('Screen 2.png');">
+            <div class="content-overlay">
+                <button class="quiz-next-btn" onclick="nextScreen(3)">NEXT</button>
+            </div>
+        </section>
+
+        <!-- Screen 3: Valentine Prop -->
+        <section id="screen-3" class="screen" style="background-image: url('Screen 3.png');">
+            <div class="content-overlay center-bottom">
+                <div class="btn-group">
+                    <button id="btn-yes" class="action-btn yes-btn" onclick="beMyValentine(true)">YES</button>
+                    <button id="btn-no" class="action-btn no-btn" onclick="beMyValentine(false)">NO</button>
+                </div>
+                <div id="no-message" class="toast hidden">Sorry, better luck next time, you are already my valentine!
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 4: Game Info 1 -->
+        <section id="screen-4" class="screen" style="background-image: url('Screen 4.png');">
+            <div class="content-overlay">
+                <button class="quiz-next-btn" onclick="nextScreen(5)">NEXT</button>
+            </div>
+        </section>
+
+        <!-- Screen 5: Game Info 2 -->
+        <section id="screen-5" class="screen" style="background-image: url('Screen 5.png');">
+            <div class="content-overlay">
+                <button class="start-btn pulse" onclick="startQuiz()">START</button>
+            </div>
+        </section>
+
+        <!-- New Screen: Section Intro -->
+        <section id="screen-section-intro" class="screen quiz-screen"
+            style="background-image: url('Screen 6-35 (Sample Question Screen).png');">
+            <div class="section-intro-container">
+                <h1 id="section-title">Section Name</h1>
+                <p id="section-desc">Section Description here...</p>
+                <button class="quiz-next-btn" onclick="showQuestion()">CONTINUE</button>
+            </div>
+        </section>
+
+        <!-- Screen 6-35: Quiz -->
+        <section id="screen-quiz" class="screen quiz-screen"
+            style="background-image: url('Screen 6-35 (Sample Question Screen).png');">
+            <div class="quiz-container">
+                <div class="question-header">
+                    <h2 id="question-text">Question Text Goes Here?</h2>
+                </div>
+                <img id="question-image" class="q-img hidden" src="" alt="Question Image">
+                <div class="options-container" id="options">
+                    <!-- Options injected here -->
+                </div>
+                <div class="quiz-footer">
+                    <div class="score-display">Current Point: <span id="current-points">0</span></div>
+                    <button id="quiz-next-btn" class="quiz-next-btn hidden" onclick="nextQuestion()">NEXT</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 36: Reward Info -->
+        <section id="screen-36" class="screen" style="background-image: url('Screen 36.png');">
+            <div class="content-overlay">
+                <div class="final-message-container">
+                    <p class="final-congrats">Congratulations on Scoring <span id="final-score">0</span> points.</p>
+                    <p class="final-subtext">As promised these points can be redeemed in form of gifts but with a catch.
+                    </p>
+                    <p class="final-hint">Every 5 earned points gets you a chance at a spin wheel which you must spin
+                        for rewards.</p>
+                </div>
+                <button class="quiz-next-btn" onclick="nextScreen('spin')">NEXT</button>
+            </div>
+        </section>
+
+        <!-- Screen 37: Spin Wheel -->
+        <section id="screen-37" class="screen" style="background-image: url('Screen 37 (Spin Wheel).png');">
+            <div class="wheel-container">
+                <div class="wheel-wrapper">
+                    <canvas id="wheelCanvas" width="300" height="300"></canvas>
+                    <div class="wheel-pointer"></div>
+                    <button id="spin-btn" class="spin-btn" onclick="spinWheel()">SPIN</button>
+                </div>
+                <div class="spin-info">
+                    <p>Points: <span id="wheel-points">0</span></p>
+                    <p class="cost-hint">(5 points per spin)</p>
+                    <p id="spin-status" class="spin-status-msg"></p>
+                </div>
+                <div id="reward-display" class="reward-popup hidden">
+                    <h3>You won:</h3>
+                    <p id="reward-text"></p>
+                    <button onclick="closeReward()">Yay!</button>
+                </div>
+                <button id="finish-btn" class="finish-btn hidden" onclick="nextScreen('last')">FINISH</button>
+            </div>
+        </section>
+
+        <!-- Screen Last: Thank You -->
+        <section id="screen-last" class="screen" style="background-image: url('Last Screen.png');">
+            <div class="content-overlay top">
+                <h1 class="thank-you-text">Thank you for playing!</h1>
+                <button class="share-btn" onclick="shareWinnings()">
+                    SHARE YOUR WINNINGS <img src="https://img.icons8.com/color/48/whatsapp--v1.png" alt="WhatsApp">
+                </button>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
