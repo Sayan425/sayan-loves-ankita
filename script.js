@@ -67,7 +67,7 @@ const questions = [
     { q: "What was I thinking in this picture?", options: ["I want her by myself for sometime", "Only if we had a pizza and beer", "Would love a Royal twist here"], correct: 0, image: 'Question 20.jpg' },
 
     // Section E
-    { q: "If we move to a new city someday, I would secretly prefer:", options: ["Staying close to Sandipan", "Staying in the mountains", "Living close to family", "Anywhere, as long as we’re together"], correct: 3 },
+    { q: "If we move to a new city someday, I would secretly prefer:", options: ["Staying close to friends", "Staying in the mountains", "Living close to family", "Anywhere, as long as we’re together"], correct: 3 },
     { q: "Our dream home would definitely have which one (if I had to choose one):", options: ["A Pool", "A Study Space", "A big balcony with an amazing view", "A home office setup"], correct: 2 },
     { q: "When we have kids, I’d want our parenting style to be:", options: ["Strict but fair", "Fun and friendly", "Calm and structured", "Emotionally open"], correct: 0 },
     { q: "The quality I hope we strengthen the most together is:", options: ["Communication", "Emotional understanding", "Discipline", "Making more friends"], correct: 0 },

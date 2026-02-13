@@ -83,6 +83,10 @@ body {
     padding-bottom: 18vh;
 }
 
+.content-overlay.down {
+    padding-bottom: calc(15vh - 60px) !important;
+}
+
 /* Buttons */
 /* Main Navigation Button (Pill Design) */
 .quiz-next-btn {
